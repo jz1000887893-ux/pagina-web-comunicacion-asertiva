@@ -1,53 +1,81 @@
 /* =========================
-    Variables de color
+VARIABLES DE COLOR
 ========================= */
 :root{
-	--bg:#f6f7fb;
-	--card:#ffffff;
-	--accent:#0d6efd;
-	--accent-soft:#e7f0ff;
-	--text:#0f172a;
-	--muted:#475569;
-	--border:#e5e7eb;
-	--radius:.75rem;
-	--shadow:0 8px 24px rgba(16,24,40,0.08);
+	--bg:#0f172a;              /* fondo principal oscuro */
+	--card:#ffffff;            /* tarjetas */
+	--accent:#6366f1;          /* color principal (violeta moderno) */
+	--accent-soft:#eef2ff;     /* hover suave */
+	--text:#0f172a;            /* texto principal */
+	--muted:#64748b;           /* texto secundario */
+	--border:#e2e8f0;          /* bordes */
+
+	--gradient1:#1e293b;       /* degradado fondo */
+	--gradient2:#312e81;
+
+	--radius:14px;
+	--shadow:0 10px 25px rgba(0,0,0,0.15);
+	--transition:all .25s ease;
 }
 
 /* =========================
-    Reset y tipografía
+RESET
 ========================= */
 *{
-	box-sizing:border-box;
 	margin:0;
 	padding:0;
+	box-sizing:border-box;
 }
 
+/* =========================
+BODY
+========================= */
 body{
-	background:var(--bg);
-	color:var(--text);
+	background:linear-gradient(135deg,var(--gradient1),var(--gradient2));
 	font-family:'Inter','Segoe UI',Roboto,system-ui,-apple-system,Arial;
+	color:white;
 	line-height:1.6;
 }
 
 /* =========================
-    Contenedor general
+CONTENEDOR
 ========================= */
 .page{
-	max-width:980px;
-	margin:40px auto;
-	padding:16px;
+	max-width:1000px;
+	margin:50px auto;
+	padding:20px;
 }
 
 /* =========================
-    Avatar
+TITULOS
+========================= */
+h1,h2,h3{
+	font-family:'Merriweather','Inter',sans-serif;
+	letter-spacing:-0.02em;
+	color:#f1f5f9;
+}
+
+p{
+	color:#cbd5f5;
+	font-size:.95rem;
+}
+
+/* =========================
+AVATAR
 ========================= */
 .avatar,
 .avatar-large{
 	display:block;
-	border-radius:25%;
-	background:#f3f4f6;
+	border-radius:20%;
 	object-fit:cover;
-	border:2px solid var(--border);
+	background:#f3f4f6;
+	border:3px solid var(--accent);
+	transition:var(--transition);
+}
+
+.avatar:hover,
+.avatar-large:hover{
+	transform:scale(1.07);
 }
 
 .avatar{
@@ -56,88 +84,80 @@ body{
 }
 
 .avatar-large{
-	width:140px;
-	height:140px;
+	width:150px;
+	height:150px;
 }
 
 /* =========================
-    Card / perfil
+TARJETAS
 ========================= */
 .profile-card{
 	display:flex;
 	flex-direction:column;
 	align-items:center;
-	gap:.5rem;
-	text-decoration:none;
+	gap:.7rem;
+
+	width:230px;
+	padding:1.5rem;
+
 	background:var(--card);
-	padding:1.25rem;
 	border-radius:var(--radius);
 	box-shadow:var(--shadow);
+
+	text-decoration:none;
 	color:var(--text);
-	width:220px;
-	transition:transform .25s ease, box-shadow .25s ease;
+
+	transition:var(--transition);
 }
 
 .profile-card:hover{
-	transform:translateY(-4px);
-	box-shadow:0 12px 30px rgba(16,24,40,0.12);
+	transform:translateY(-8px) scale(1.03);
+	box-shadow:0 20px 40px rgba(0,0,0,0.25);
 }
 
 .profile-card h2{
 	margin-top:.5rem;
 	font-size:1.25rem;
 	font-weight:600;
-	text-align:center;
+	color:#1e293b;
 }
 
+/* =========================
+DETALLE PERFIL
+========================= */
 .profile-detail{
 	background:var(--card);
-	padding:1.5rem;
+	padding:2rem;
 	border-radius:var(--radius);
 	box-shadow:var(--shadow);
+	max-width:600px;
 }
 
 /* =========================
-    Textos
-========================= */
-h1,h2,h3{
-	font-family:'Merriweather','Inter',sans-serif;
-	letter-spacing:-0.02em;
-}
-
-p{
-	color:var(--muted);
-	font-size:.95rem;
-}
-
-/* =========================
-    Espacios informativos
+INFORMACION
 ========================= */
 .info-slot,
 .field,
 .list-group-item{
-	background:var(--card);
-	padding:12px 14px;
-	border-radius:.5rem;
+	background:#f8fafc;
 	border:1px solid var(--border);
-	margin-bottom:.5rem;
-	color:var(--text);
-	transition:background .2s ease;
+	border-radius:10px;
+
+	padding:12px 15px;
+	margin-bottom:10px;
+
+	transition:var(--transition);
 }
 
 .info-slot:hover,
 .field:hover,
 .list-group-item:hover{
 	background:var(--accent-soft);
-}
-
-.placeholder{
-	color:#6b7280;
-	font-style:italic;
+	transform:translateX(5px);
 }
 
 /* =========================
-    Layout centrado
+LAYOUT
 ========================= */
 main{
 	min-height:60vh;
@@ -150,55 +170,132 @@ main{
 	display:flex;
 	flex-direction:column;
 	align-items:center;
-	gap:1.25rem;
+	gap:1.5rem;
 	text-align:center;
 }
 
 /* =========================
-    Botones
+BOTONES
 ========================= */
 .btn-primary{
-	background:var(--accent);
-	border:1px solid var(--accent);
-	color:#fff;
-	padding:.5rem 1rem;
-	border-radius:.5rem;
+	background:linear-gradient(135deg,#6366f1,#4f46e5);
+	border:none;
+	color:white;
+
+	padding:.6rem 1.4rem;
+	border-radius:8px;
+
 	font-weight:500;
-	transition:background .2s ease, transform .15s ease;
+	cursor:pointer;
+
+	transition:var(--transition);
 }
 
 .btn-primary:hover{
-	background:#0b5ed7;
-	transform:translateY(-1px);
+	transform:translateY(-2px);
+	box-shadow:0 10px 20px rgba(99,102,241,0.4);
 }
 
 /* =========================
-    Footer
+FOOTER
 ========================= */
 footer{
-	margin-top:2rem;
-	font-size:.85rem;
-	color:#64748b;
-	opacity:.9;
+	margin-top:40px;
 	text-align:center;
+	font-size:.85rem;
+	color:#cbd5f5;
 }
 
 /* =========================
-    Responsivo
+RESPONSIVE
 ========================= */
-@media (max-width:576px){
+@media (max-width:768px){
+
+	.page{
+		padding:15px;
+	}
+
+	.profile-card{
+		width:190px;
+		padding:1.2rem;
+	}
+
 	.avatar{
-		width:96px;
-		height:96px;
+		width:95px;
+		height:95px;
 	}
 
 	.avatar-large{
 		width:120px;
 		height:120px;
 	}
+}
 
-	.profile-card{
-		width:180px;
-		padding:1rem;
-	}
+
+
+
+/* =========================
+BODY
+========================= */
+body{
+	background:linear-gradient(135deg,#1e293b,#312e81);
+	font-family:'Inter','Segoe UI',Roboto,system-ui,-apple-system,Arial;
+	line-height:1.6;
+}
+
+/* =========================
+CONTENEDOR PRINCIPAL
+========================= */
+.page{
+	max-width:900px;
+	margin:40px auto;
+	padding:30px;
+
+	background:white;       /* fondo blanco para leer bien */
+	border-radius:12px;
+	box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* =========================
+TEXTO
+========================= */
+h1,h2,h3{
+	color:#0f172a;
+}
+
+p{
+	color:#334155;
+	font-size:1rem;
+}
+
+/* =========================
+CAMPOS DE INFORMACION
+========================= */
+.info-slot,
+.field,
+.list-group-item{
+	background:#f8fafc;
+	border:1px solid #e2e8f0;
+	border-radius:10px;
+
+	padding:14px 16px;
+	margin-bottom:12px;
+
+	color:#0f172a;
+}
+
+.info-slot:hover,
+.field:hover,
+.list-group-item:hover{
+	background:#eef2ff;
+}
+
+/* =========================
+TITULOS DE SECCION
+========================= */
+.section-title{
+	font-weight:700;
+	font-size:1.2rem;
+	color:#1e293b;
+	margin-bottom:8px;
 }
